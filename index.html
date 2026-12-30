@@ -1,11 +1,11 @@
 <!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="مصحفي"><meta name="theme-color" content="#ffffff"><title>مصحفي</title><style>
 @font-face{font-family:B;src:url(basmala.woff2)}@font-face{font-family:S;src:url(bsml.woff2)}@font-face{font-family:TB;src:url(naskh.woff2)}@font-face{font-family:U;src:url(ui.woff2)}
 :root{--ink:#0e1a26;--acc:#2b6f9e;--hl:#b9d9f1;--dk:#0f3550;--cr:#eef5fb}
-*{box-sizing:border-box;margin:0}body{background:#fff;color:var(--ink);font-family:U,sans-serif;padding:12px;max-width:520px;margin:auto}
-.card{padding:10px;touch-action:pan-y pinch-zoom}
-.row{display:flex;justify-content:space-between;gap:8px;margin-bottom:10px;min-height:31px}
+*{box-sizing:border-box;margin:0}body{background:#fff;color:var(--ink);font-family:U,sans-serif;padding:12px 4px;max-width:520px;margin:auto}
+.card{padding:10px 2px;touch-action:pan-y pinch-zoom}
+.row{padding:0 8px;display:flex;justify-content:space-between;gap:8px;margin-bottom:10px;min-height:31px}
 .nk{font-family:TB,serif;font-size:17px;line-height:1.8;color:#000}.nk.pn{text-align:center;margin-top:8px}
-#pg{position:relative;margin:0 4px}#bg,#tx{position:absolute;inset:0}#bg div{position:absolute}
+#pg{position:relative;margin:0}#bg,#tx{position:absolute;inset:0}#bg div{position:absolute}
 .ln{position:absolute;left:0;right:0;display:flex;justify-content:space-between;align-items:center;white-space:nowrap;line-height:1}
 .ln span{cursor:pointer;color:#000}.ln.c{justify-content:center;gap:.04em}.ln.c span+span{margin-right:.04em}
 .ln.bs span{font-family:B;cursor:default;font-size:.95em}
@@ -81,8 +81,7 @@ function info(p){
 function layout(){
   const L=PAGES[page-1],W=pg.clientWidth,fam=(taj?'t':'p')+page;tx.innerHTML='';bg.innerHTML='';
   cv.font='100px '+fam;
-  const tot=L.filter(l=>l[0]=='t').map(l=>l[1].reduce((s,x)=>s+x[2].split(' ').reduce((a,g)=>a+cv.measureText(g).width,0),0));
-  const fs=100*(W-12)/Math.max(1573,...tot);LH=fs*1.78;pg.style.height=LH*15+'px';
+  const REF=1935,fs=100*(W-6)/REF;LH=fs*1.78;pg.style.height=LH*15+'px';
   const top=(15-L.length)/2;const ids=new Map();
   L.forEach((l,i)=>{
     const y=LH*(i+top);
